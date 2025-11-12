@@ -24,7 +24,14 @@ class SchoolTimetableController extends Controller
     public function save(Request $request)
     {
         $request->validate([
-            'day' => 'required|string|max:50',
+                 'day' => 'required|string|max:50',
+                    'period_1' => 'required|string|max:50',
+                'period_2' => 'required|string|max:50',
+                'period_3' => 'required|string|max:50',
+                'period_4' => 'required|string|max:50',
+                'period_5' => 'required|string|max:50',
+                'period_6' => 'required|string|max:50',
+                'period_7' => 'required|string|max:50',
         ]);
 
         $timetable = SchoolTimetables::updateOrCreate(

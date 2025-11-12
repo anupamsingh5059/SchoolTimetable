@@ -39,11 +39,11 @@ class SchoolTimetableController extends Controller
 
         public function get($id)
         {
-            $timetable = Timetable::find($id);
+            $timetable = SchoolTimetables::find($id);
             return response()->json($timetable);
         }
 
-    public function delete($id)
+    
 
 
 

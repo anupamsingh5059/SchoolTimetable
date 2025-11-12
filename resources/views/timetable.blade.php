@@ -15,6 +15,7 @@
 
     <!-- Add New Timetable Form -->
     <div class="card shadow p-4 mb-4">
+        <div id="errors" style="color:red;"></div>
         <form id="addTimetableForm">
             @csrf
             <div class="row g-2">
@@ -130,9 +131,29 @@ $(function() {
                 alert(res.message);
                 location.reload();
             },
-            error: function(err) {
-                alert("Error saving data!");
-            }
+            // error: function(err) {
+            //     alert("Error saving data!");
+                
+            // }
+
+                    error: function(xhr) {
+                    if (xhr.status === 422) { // Validation error
+                        let errors = xhr.responseJSON.errors;
+                        let errorHtml = '<ul>';
+                        $.each(errors, function(key, value) {
+                            errorHtml += '<li>' + value[0] + '</li>'; // first error message
+                        });
+                        errorHtml += '</ul>';
+                        $('#errors').html(errorHtml);
+
+                         // Remove errors after 5 seconds
+                        setTimeout(function() {
+                            $('#errors').fadeOut('slow', function() {
+                                $(this).html('').show(); // clear content and reset display
+                            });
+                        }, 5000); // 5000ms = 5 seconds
+                    }
+                }
         });
     });
 
